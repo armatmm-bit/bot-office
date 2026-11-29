@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T01:30:19+05:00",
-  "updated_ms": 1795984219885,
+  "updated_at": "2026-11-30T01:33:58+05:00",
+  "updated_ms": 1795984438217,
   "timezone": "Asia/Aqtau",
   "working_window_min": 15,
   "agents": [
@@ -12,8 +12,8 @@
         "Grok Bot"
       ],
       "state": "working",
-      "last_active": "2026-11-30T01:22:29+05:00",
-      "last_active_ms": 1795983749150,
+      "last_active": "2026-11-30T01:31:50+05:00",
+      "last_active_ms": 1795984310097,
       "task": "Директор офиса — главный бот, распределяет задачи"
     },
     {
