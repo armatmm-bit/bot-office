@@ -1,0 +1,375 @@
+{
+  "updated_at": "2026-11-30T00:46:09+05:00",
+  "updated_ms": 1795981569517,
+  "timezone": "Asia/Aqtau",
+  "working_window_min": 15,
+  "agents": [
+    {
+      "id": "995bf6ef-68b9-4262-bede-b9770e9c21fd",
+      "name": "Grok Bot",
+      "profile_name": "Grok Bot",
+      "names": [
+        "Grok Bot"
+      ],
+      "state": "working",
+      "last_active": "2026-11-30T00:43:48+05:00",
+      "last_active_ms": 1795981428871,
+      "task": "Директор офиса — главный бот, распределяет задачи"
+    },
+    {
+      "id": "876c7403-8330-4c5c-90b1-8cac248b9c7b",
+      "name": "Power Up",
+      "profile_name": "Power Up",
+      "names": [
+        "Power Up"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-22T10:28:14+05:00",
+      "last_active_ms": 1795325294791,
+      "task": ""
+    },
+    {
+      "id": "511f2583-ab75-4769-9525-397d35c887ab",
+      "name": "Сайт Power Up",
+      "profile_name": "Сайт Power Up",
+      "names": [
+        "Сайт Power Up"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-22T01:26:30+05:00",
+      "last_active_ms": 1792614390427,
+      "task": ""
+    },
+    {
+      "id": "5658781e-056c-40eb-8854-374665f45759",
+      "name": "Платформа Управления Power Up",
+      "profile_name": "Платформа Power Up",
+      "names": [
+        "Платформа Управления Power Up",
+        "Платформа Power Up"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-23T18:28:08+05:00",
+      "last_active_ms": 1795440488381,
+      "task": ""
+    },
+    {
+      "id": "e062787f-a98e-4d9a-8bc9-86c0ab8b9447",
+      "name": "Power Up Turkey",
+      "profile_name": "Power Up Turkey",
+      "names": [
+        "Power Up Turkey"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-21T17:51:57+05:00",
+      "last_active_ms": 1792587117918,
+      "task": ""
+    },
+    {
+      "id": "f4a4d1ec-0c00-46ab-915c-76ca81979875",
+      "name": "KPI для PowerUP",
+      "profile_name": "KPI для PowerUP",
+      "names": [
+        "KPI для PowerUP"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-17T02:13:17+05:00",
+      "last_active_ms": 1794863597705,
+      "task": ""
+    },
+    {
+      "id": "cacfce98-903d-45db-999f-1f4c613aff6e",
+      "name": "Баланс Для Инвесторов Power Up",
+      "profile_name": "Бух Баланс Power Up",
+      "names": [
+        "Баланс Для Инвесторов Power Up",
+        "Бух Баланс Power Up"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-12T21:12:11+05:00",
+      "last_active_ms": 1794499931010,
+      "task": ""
+    },
+    {
+      "id": "5ca01ed2-9bcd-4b0e-98d1-898a8dcb4706",
+      "name": "Таблица Инвесторов",
+      "profile_name": "Таблица Инвесторов",
+      "names": [
+        "Таблица Инвесторов"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-06T01:13:01+05:00",
+      "last_active_ms": 1793909581005,
+      "task": ""
+    },
+    {
+      "id": "557a051c-52d5-47c0-827f-dd4b65fd9ed2",
+      "name": "KAZSAFETY",
+      "profile_name": "KAZSAFETY",
+      "names": [
+        "KAZSAFETY"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-22T16:07:36+05:00",
+      "last_active_ms": 1792667256370,
+      "task": ""
+    },
+    {
+      "id": "878e0379-b0a8-4118-816f-7b9492e18459",
+      "name": "Обучение KAZSAFETY",
+      "profile_name": "Обучение KAZSAFETY",
+      "names": [
+        "Обучение KAZSAFETY"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-28T22:52:33+05:00",
+      "last_active_ms": 1793209953860,
+      "task": ""
+    },
+    {
+      "id": "e2999529-ba4a-411d-ab65-987ee3259f3e",
+      "name": "CIOSH",
+      "profile_name": "CIOSH",
+      "names": [
+        "CIOSH"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-26T13:07:33+05:00",
+      "last_active_ms": 1793002053931,
+      "task": ""
+    },
+    {
+      "id": "c80ab9cd-3d20-4658-a572-dc3250e9f78d",
+      "name": "Финансы",
+      "profile_name": "Финансы",
+      "names": [
+        "Финансы"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-10T18:49:10+05:00",
+      "last_active_ms": 1794318550144,
+      "task": ""
+    },
+    {
+      "id": "f55513d2-756a-4ace-be9c-5f5b696f81aa",
+      "name": "кредит даму",
+      "profile_name": "Кредит DAMU",
+      "names": [
+        "кредит даму",
+        "Кредит DAMU"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-25T22:15:59+05:00",
+      "last_active_ms": 1795626959834,
+      "task": ""
+    },
+    {
+      "id": "b32d5ab4-77e6-4c63-b89f-e99a118c99a7",
+      "name": "Кредит - Сабит",
+      "profile_name": "Кредит - Сабит",
+      "names": [
+        "Кредит - Сабит"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-13T18:45:36+05:00",
+      "last_active_ms": 1794577536360,
+      "task": ""
+    },
+    {
+      "id": "59e78a99-d8ca-4438-bbde-7878179d2920",
+      "name": "Сбор Новостей По Кредитам В Рк",
+      "profile_name": "Кредит РК",
+      "names": [
+        "Сбор Новостей По Кредитам В Рк",
+        "Кредит РК"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-27T09:15:58+05:00",
+      "last_active_ms": 1795752958328,
+      "task": ""
+    },
+    {
+      "id": "a78dd053-4805-4b01-bbb1-8c84ecee3567",
+      "name": "Юрист",
+      "profile_name": "Юрист",
+      "names": [
+        "Юрист"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-17T12:04:17+05:00",
+      "last_active_ms": 1792220657130,
+      "task": ""
+    },
+    {
+      "id": "43cf05b7-d2ef-48d3-b8f6-30a07fa325a8",
+      "name": "Поездка Китай",
+      "profile_name": "Поездка Китай",
+      "names": [
+        "Поездка Китай"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-10T18:49:18+05:00",
+      "last_active_ms": 1794318558757,
+      "task": ""
+    },
+    {
+      "id": "8717ebd9-4a35-40af-88b0-f1bbdcc91190",
+      "name": "Переписка Китай",
+      "profile_name": "Переписка Китай",
+      "names": [
+        "Переписка Китай"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-18T14:20:14+05:00",
+      "last_active_ms": 1794993614412,
+      "task": ""
+    },
+    {
+      "id": "e2b92f6e-a28a-460c-b202-88e3fbb48240",
+      "name": "Переводчик",
+      "profile_name": "Переводчик",
+      "names": [
+        "Переводчик"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-04T05:51:00+05:00",
+      "last_active_ms": 1793753460858,
+      "task": ""
+    },
+    {
+      "id": "1e4c8431-6eae-4509-b676-1aef626c449b",
+      "name": "Visa Англия",
+      "profile_name": "Visa Англия",
+      "names": [
+        "Visa Англия"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-24T15:14:10+05:00",
+      "last_active_ms": 1795515250648,
+      "task": ""
+    },
+    {
+      "id": "6e31a278-3cbc-422a-8708-36a3f6dc2930",
+      "name": "Джет наблюдение",
+      "profile_name": "JET",
+      "names": [
+        "Джет наблюдение",
+        "JET"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-29T13:59:28+05:00",
+      "last_active_ms": 1795942768205,
+      "task": ""
+    },
+    {
+      "id": "abfc406e-6b5d-474f-b0f6-69e9dcc06962",
+      "name": "Почта",
+      "profile_name": "Почта",
+      "names": [
+        "Почта"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-15T16:22:25+05:00",
+      "last_active_ms": 1794741745418,
+      "task": ""
+    },
+    {
+      "id": "caaefa95-8f1c-46c0-b0f5-fe21434cf587",
+      "name": "Календарь",
+      "profile_name": "Календарь",
+      "names": [
+        "Календарь"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-25T13:42:22+05:00",
+      "last_active_ms": 1795596142142,
+      "task": ""
+    },
+    {
+      "id": "de43b3ee-a893-4be0-94d0-230f0d7d5cbf",
+      "name": "Здоровье",
+      "profile_name": "Здоровье",
+      "names": [
+        "Здоровье"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-29T00:02:34+05:00",
+      "last_active_ms": 1795892554542,
+      "task": ""
+    },
+    {
+      "id": "b98ce8ec-9b61-425d-8a3c-b991ace23ef9",
+      "name": "Калории",
+      "profile_name": "Калории",
+      "names": [
+        "Калории"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-09T23:57:13+05:00",
+      "last_active_ms": 1791572233706,
+      "task": ""
+    },
+    {
+      "id": "9250f142-d119-4249-9ad0-6b640e5af7ec",
+      "name": "Шежере",
+      "profile_name": "Шежере",
+      "names": [
+        "Шежере"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-21T10:15:24+05:00",
+      "last_active_ms": 1795238124319,
+      "task": ""
+    },
+    {
+      "id": null,
+      "name": "Квартира Алматы",
+      "profile_name": "Квартира Алматы",
+      "names": [
+        "Квартира Алматы"
+      ],
+      "state": "idle",
+      "last_active": null,
+      "last_active_ms": null,
+      "task": ""
+    },
+    {
+      "id": "0a027c14-4ca7-4062-acf9-082a99cd35a2",
+      "name": "What App Таргет",
+      "profile_name": "What App Таргет",
+      "names": [
+        "What App Таргет"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-18T17:11:54+05:00",
+      "last_active_ms": 1795003914654,
+      "task": ""
+    },
+    {
+      "id": "6e109144-f1b0-47ac-b8da-0fc2c001d753",
+      "name": "Ai Сообщесво По Средам",
+      "profile_name": "Ai Среда",
+      "names": [
+        "Ai Сообщесво По Средам",
+        "Ai Среда"
+      ],
+      "state": "idle",
+      "last_active": "2026-10-18T20:53:56+05:00",
+      "last_active_ms": 1792338836947,
+      "task": ""
+    },
+    {
+      "id": "8dabe664-d4ed-4b5d-bb16-1ae86751fc38",
+      "name": "ИИ видео мастерклас",
+      "profile_name": "ИИ видео",
+      "names": [
+        "ИИ видео мастерклас",
+        "ИИ видео"
+      ],
+      "state": "idle",
+      "last_active": "2026-11-23T12:21:03+05:00",
+      "last_active_ms": 1795418463286,
+      "task": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+backups/
+shots/
+logs/
+__pycache__/
+*.pyc
+.status-git-tmp
+*.tmp

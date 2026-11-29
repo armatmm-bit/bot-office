@@ -45,6 +45,10 @@ table.pt tr.past td{color:#7d8a97}
 #tasks{font-size:12px;line-height:1.45}
 #tasks .t{display:flex;gap:6px}
 #tasks .dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}
+#liveStamp{font-variant-numeric:tabular-nums;color:#ffd77a;font-size:12px;margin:0 0 6px}
+#liveStamp.stale{color:#e8b07a}
+#tasks .t.work b{color:#c9f5dc}
+#tasks .t.idle{opacity:.92}
 #card{position:fixed;left:16px;bottom:16px;width:330px;max-width:calc(100vw - 32px);background:#18202a;border:1px solid #3a4654;border-radius:14px;padding:14px 16px;z-index:30;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #card h3{margin:0 0 4px;font-size:18px}
 #card .dept{font-size:12px;padding:2px 8px;border-radius:8px;display:inline-block;margin-bottom:8px;color:#111;font-weight:600}
@@ -96,16 +100,17 @@ table.pt tr.past td{color:#7d8a97}
  <div id="khatmTitle" style="font-size:15px;font-weight:600"></div>
  <div class="bar"><div id="khatmBar" style="width:0"></div></div>
  <div class="small" id="khatmSub"></div>
- <h2>Доска задач</h2>
+ <h2>Боты · сейчас</h2>
+ <div id="liveStamp">обновлено —</div>
  <div id="tasks"></div>
- <div class="small" style="margin-top:10px">Статусы ботов на этой странице — симуляция, а не реальные действия ботов.</div>
+ <div class="small" style="margin-top:10px">Статусы берутся из реальной активности ботов (последнее сообщение, без личных подробностей). Если свежих данных нет — бот показан как ожидающий, без выдуманной работы. Намаз считается отдельно по времени Астаны. Если время «обновлено» давно не меняется, цикл на сервере, скорее всего, остановлен.</div>
 </div>
 <div id="toast"></div>
 <div id="card"><button class="x" id="cClose">×</button><h3 id="cName"></h3><span class="dept" id="cDept"></span>
  <div class="row"><b>Роль</b><span id="cRole"></span></div>
  <div class="row"><b>Текущий статус</b><span id="cStatus"></span></div>
  <div class="row"><b>Рабочее место</b><span id="cPlace"></span></div>
- <div class="small">Статус — симуляция на странице.</div>
+ <div class="small">Статус по реальной активности; намаз — по времени Астаны.</div>
 </div>
 <script>void 0,
 /**
@@ -117,7 +122,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>'use strict';
 (function(){
-const BUILD = 8;
+const BUILD = 9;
 const BOTDATA = {"Grok Bot": ["dir", "Директор офиса — главный бот, распределяет задачи", ["распределяет задачи между ботами", "проверяет отчёты отделов", "планирует день", "разбирает входящие запросы"]], "Power Up": ["pu", "Аренда пауэрбанков: станции и точки", ["проверяет загрузку станций", "сверяет выдачи за день", "ищет новые точки"]], "Сайт Power Up": ["pu", "Сайт и лендинг Power Up", ["правит страницу сайта", "проверяет заявки с сайта"]], "Платформа Управления Power Up": ["pu", "Платформа управления станциями", ["обновляет панель станций", "проверяет статусы станций"]], "Power Up Turkey": ["pu", "Запуск Power Up в Турции", ["изучает рынок Турции", "готовит план запуска"]], "KPI для PowerUP": ["pu", "KPI и метрики Power Up", ["считает KPI за неделю", "строит график выдач"]], "Баланс Для Инвесторов Power Up": ["pu", "Баланс и отчёты для инвесторов", ["сводит баланс", "готовит отчёт инвесторам"]], "Таблица Инвесторов": ["pu", "Таблица инвесторов и выплат", ["обновляет таблицу инвесторов", "сверяет выплаты"]], "KAZSAFETY": ["kz", "СИЗ и спецодежда: продажи", ["готовит коммерческое предложение", "сверяет остатки СИЗ"]], "Обучение KAZSAFETY": ["kz", "Обучение по охране труда", ["готовит программу обучения", "проверяет тесты"]], "CIOSH": ["kz", "Курсы и сертификация CIOSH", ["собирает материалы курса", "готовит гайд"]], "Финансы": ["fin", "Финансы, выписки и расходы", ["разбирает выписку", "считает расходы по категориям"]], "кредит даму": ["fin", "Кредит по программам Даму", ["сверяет условия программ", "готовит пакет документов"]], "Кредит - Сабит": ["fin", "Кредит — Сабит", ["считает график платежей", "проверяет документы"]], "Сбор Новостей По Кредитам В Рк": ["fin", "Новости кредитования в РК", ["собирает новости по кредитам", "делает дайджест"]], "Юрист": ["fin", "Договоры и правовые вопросы", ["проверяет договор", "готовит правовую справку"]], "Поездка Китай": ["trip", "Поездка в Китай", ["уточняет маршрут", "проверяет билеты и отели"]], "Переписка Китай": ["trip", "Переписка с китайскими поставщиками", ["отвечает поставщику", "сверяет счёт поставщика"]], "Переводчик": ["trip", "Перевод китайский → русский", ["переводит сообщение", "переводит документ"]], "Visa Англия": ["trip", "Виза в Великобританию", ["проверяет список документов", "следит за статусом заявки"]], "Джет наблюдение": ["trip", "Наблюдение за рейсами", ["отслеживает рейс", "проверяет изменения расписания"]], "Почта": ["me", "Gmail armat.mm@gmail.com", ["разбирает входящие", "сортирует письма"]], "Календарь": ["me", "Календарь и встречи (ресепшн)", ["встречает гостей на ресепшне", "сверяет встречи на неделю"]], "Здоровье": ["me", "Здоровье и показатели", ["смотрит показатели сна", "сводит пульс за неделю"]], "Калории": ["me", "Учёт калорий", ["считает калории за день", "записывает приём пищи"]], "Шежере": ["me", "Шежере — родословная", ["уточняет ветку рода", "оформляет древо"]], "Квартира Алматы": ["me", "Квартира в Алматы", ["проверяет коммунальные платежи", "сверяет договор найма"]], "What App Таргет": ["edu", "Таргет и рассылки WhatsApp", ["настраивает рассылку", "готовит креатив"]], "Ai Сообщесво По Средам": ["edu", "AI-сообщество по средам", ["собирает темы встречи", "готовит анонс"]], "ИИ видео мастерклас": ["edu", "Мастер-класс по ИИ-видео", ["монтирует пример", "готовит сценарий урока"]]};
 document.getElementById('buildTag').textContent = 'BUILD ' + BUILD;
 
@@ -214,8 +219,11 @@ const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:tru
 renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 view.appendChild(renderer.domElement);
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x2a323c);
-scene.add(new THREE.HemisphereLight(0xffffff,0x556070,0.95));
-const sun=new THREE.DirectionalLight(0xffffff,0.75); sun.position.set(-20,40,30); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xf4f1ea,0x8a96a3,0.7));
+scene.add(new THREE.AmbientLight(0xfff8f0,0.32));
+const sun=new THREE.DirectionalLight(0xfff3e0,0.55); sun.position.set(-18,42,24); scene.add(sun);
+const fill=new THREE.DirectionalLight(0xdde7f5,0.22); fill.position.set(30,24,-16); scene.add(fill);
+const lamp=new THREE.PointLight(0xffe6c4,0.35,18,2); lamp.position.set(5,3.1,4); scene.add(lamp);
 const persp=new THREE.PerspectiveCamera(45,1,0.1,500);
 const ortho=new THREE.OrthographicCamera(-1,1,1,-1,0.1,200);
 let mode='3d';
@@ -224,28 +232,51 @@ const topv={cx:22,cz:15,h:17};
 const W=44, H=30;
 
 const matCache={};
-function mat(c,o){const k=c+'_'+(o||1); if(!matCache[k]) matCache[k]=new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o||1}); return matCache[k];}
+function mat(c,o){const k=c+'_'+(o||1); if(!matCache[k]) matCache[k]=new THREE.MeshPhongMaterial({color:c,transparent:o<1,opacity:o||1,shininess:22,specular:0x333333}); return matCache[k];}
+function matGlass(o){return new THREE.MeshPhongMaterial({color:0xb9d4ea,transparent:true,opacity:o==null?0.22:o,shininess:90,specular:0xffffff,depthWrite:false});}
+function texRepeat(t,u,v){t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(u,v); t.anisotropy=4; return t;}
 function box(w,h,d,c,x,y,z,parent,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o)); m.position.set(x,y,z); (parent||scene).add(m); return m;}
 function cyl(rt,rb,h,c,x,y,z,parent,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||12),mat(c)); m.position.set(x,y,z);(parent||scene).add(m);return m;}
 function sph(r,c,x,y,z,parent){const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),mat(c)); m.position.set(x,y,z);(parent||scene).add(m);return m;}
 function canvasTex(w,h,draw){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return {t,cv,g};}
 
 // floor & zones
-box(W,0.1,H,0xcfd3d6,W/2,-0.05,H/2);
-const zoneFloor=(x0,z0,x1,z1,c)=>box(x1-x0,0.02,z1-z0,c,(x0+x1)/2,0.01,(z0+z1)/2);
-zoneFloor(0,0,10,9,0xb08a5c);    // director
-zoneFloor(0,22,10,30,0xe6d6b8);  // reception
-zoneFloor(31,0,44,13,0x2f6b4f);  // namazkhana carpet
-zoneFloor(32,15,44,30,0xc8d8c8); // lounge
-zoneFloor(0,10.5,10,20.5,0xd9dde6); // meeting
+{
+  const ft=canvasTex(256,256,(g,w,h)=>{
+    g.fillStyle='#e6e2da'; g.fillRect(0,0,w,h);
+    g.strokeStyle='rgba(80,70,60,0.07)'; g.lineWidth=2;
+    for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,h);g.stroke();
+      g.beginPath();g.moveTo(0,i*32);g.lineTo(w,i*32);g.stroke();}
+    for(let i=0;i<600;i++){g.fillStyle='rgba(0,0,0,'+(Math.random()*0.025).toFixed(3)+')';g.fillRect(Math.random()*w,Math.random()*h,2,2);}
+  });
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(W,0.1,H),new THREE.MeshPhongMaterial({map:texRepeat(ft.t,10,7),color:0xffffff,shininess:10,specular:0x111111}));
+  fl.position.set(W/2,-0.05,H/2); scene.add(fl);
+}
+const zoneFloor=(x0,z0,x1,z1,c)=>box(x1-x0,0.025,z1-z0,c,(x0+x1)/2,0.02,(z0+z1)/2);
+zoneFloor(0,0,10,9,0xd7c4a8);    // director — light oak rug
+zoneFloor(0,22,10,30,0xe9e4d6);  // reception
+zoneFloor(31,0,44,13,0x2a6a4c);  // namazkhana carpet
+zoneFloor(32,15,44,30,0xd5e0d6); // lounge
+zoneFloor(0,10.5,10,20.5,0xe4e8ee); // meeting
 // outer low border
-const wallC=0xeef0f2;
+const wallC=0xf4f2ee;
 function wall(x0,z0,x1,z1,h,c,o){const w=Math.abs(x1-x0)||0.15, d=Math.abs(z1-z0)||0.15; return box(w,h,d,c||wallC,(x0+x1)/2,h/2,(z0+z1)/2,null,o);}
 wall(0,0,31,0,0.5); wall(0,0,0,30,0.5); wall(44,13,44,30,0.5); wall(0,30,3,30,0.5); wall(7,30,44,30,0.5);
 // board wall segment
 wall(11.5,0,30.5,0,3.2,0xf4f4f0);
-// director cabinet: glass
-wall(10,0,10,6,2.4,0x9fd3ff,0.28); wall(10,8,10,9,2.4,0x9fd3ff,0.28); wall(0,9,10,9,2.4,0x9fd3ff,0.28);
+// director cabinet: modern glass partitions with thin metal frames
+function glassWall(x0,z0,x1,z1,h){
+  const w=Math.abs(x1-x0)||0.06, d=Math.abs(z1-z0)||0.06;
+  const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matGlass(0.2));
+  g.position.set((x0+x1)/2,h/2,(z0+z1)/2); scene.add(g);
+  // metal frame
+  const fw=Math.max(w,0.04), fd=Math.max(d,0.04);
+  box(fw,0.04,fd,0x8a93a0,(x0+x1)/2,0.02,(z0+z1)/2);
+  box(fw,0.04,fd,0x8a93a0,(x0+x1)/2,h-0.02,(z0+z1)/2);
+  if(w<0.2){box(0.04,h,0.04,0x8a93a0,x0,h/2,Math.min(z0,z1)); box(0.04,h,0.04,0x8a93a0,x0,h/2,Math.max(z0,z1));}
+  else {box(0.04,h,0.04,0x8a93a0,Math.min(x0,x1),h/2,z0); box(0.04,h,0.04,0x8a93a0,Math.max(x0,x1),h/2,z0);}
+}
+glassWall(10,0,10,6,2.6); glassWall(10,8,10,9,2.6); glassWall(0,9,10,9,2.6);
 // namazkhana walls
 wall(31,0,44,0,3.4,0xf3efe2); wall(44,0,44,13,3.4,0xf3efe2);
 wall(31,0,31,10.3,1.1,0xf3efe2); wall(31,12.7,31,13,1.1,0xf3efe2); wall(31,13,44,13,1.1,0xf3efe2);
@@ -278,17 +309,18 @@ const ROOMC={x:37.5,z:6.5};
   // small lamp/minbar-like step next to mihrab
   box(0.6,0.5,0.6,0x6b4a2b,41.3,0.25,0.5);
 }
-// prayer spots: imam closest to mihrab, rows perpendicular to the qibla axis
+// prayer spots: imam alone in front, centred; saffs in straight rows parallel to the qibla wall.
+// Every rug and worshipper faces the SAME qibla direction (along AX), not toward the imam.
 const AX=(()=>{const dx=MIHRAB.x-ROOMC.x, dz=MIHRAB.z-ROOMC.z, l=Math.hypot(dx,dz); return {x:dx/l,z:dz/l};})();
 const PERP={x:-AX.z,z:AX.x};
+const QIBLA_YAW=Math.atan2(AX.x, AX.z);
+const qiblaYaw=()=>QIBLA_YAW;
 const SPOTS=[];
-SPOTS.push({x:MIHRAB.x-AX.x*1.9, z:MIHRAB.z-AX.z*1.9, imam:true});
-for(let k=1;k<=2;k++){const d=1.9+2.0*k; for(const off of [-1.5,-0.5,0.5,1.5]) SPOTS.push({x:MIHRAB.x-AX.x*d+PERP.x*off, z:MIHRAB.z-AX.z*d+PERP.z*off});}
-// nafl spots: separate rugs behind the jamaat rows, each worshipper alone, spaced apart
+SPOTS.push({x:MIHRAB.x-AX.x*2.05, z:MIHRAB.z-AX.z*2.05, imam:true});
+for(let k=1;k<=2;k++){const d=2.05+2.15*k; for(const off of [-1.65,-0.55,0.55,1.65]) SPOTS.push({x:MIHRAB.x-AX.x*d+PERP.x*off, z:MIHRAB.z-AX.z*d+PERP.z*off});}
 const NAFL_SPOTS=[];
-for(const off of [-2.4,-0.8,0.8,2.4]) NAFL_SPOTS.push({x:MIHRAB.x-AX.x*8.3+PERP.x*off, z:MIHRAB.z-AX.z*8.3+PERP.z*off, nafl:true});
-for(const off of [-1.6,0,1.6]) NAFL_SPOTS.push({x:MIHRAB.x-AX.x*10.6+PERP.x*off, z:MIHRAB.z-AX.z*10.6+PERP.z*off, nafl:true});
-const qiblaYaw=(x,z)=>Math.atan2(MIHRAB.x-x, MIHRAB.z-z);
+for(const off of [-2.4,-0.8,0.8,2.4]) NAFL_SPOTS.push({x:MIHRAB.x-AX.x*8.6+PERP.x*off, z:MIHRAB.z-AX.z*8.6+PERP.z*off, nafl:true});
+for(const off of [-1.6,0,1.6]) NAFL_SPOTS.push({x:MIHRAB.x-AX.x*10.8+PERP.x*off, z:MIHRAB.z-AX.z*10.8+PERP.z*off, nafl:true});
 // rugs
 {
   const rt=canvasTex(128,256,(g,w,h)=>{g.fillStyle='#8b1e2d';g.fillRect(0,0,w,h);g.strokeStyle='#e8c66a';g.lineWidth=8;g.strokeRect(6,6,w-12,h-12);
@@ -298,12 +330,12 @@ const qiblaYaw=(x,z)=>Math.atan2(MIHRAB.x-x, MIHRAB.z-z);
     g.fillStyle='#123766';g.beginPath();g.moveTo(24,90);g.quadraticCurveTo(24,30,64,22);g.quadraticCurveTo(104,30,104,90);g.lineTo(104,230);g.lineTo(24,230);g.closePath();g.fill();g.strokeStyle='#f1d27a';g.lineWidth=3;g.stroke();});
   const nt=canvasTex(128,256,(g,w,h)=>{g.fillStyle='#2e6b3a';g.fillRect(0,0,w,h);g.strokeStyle='#e8d48a';g.lineWidth=8;g.strokeRect(6,6,w-12,h-12);
     g.fillStyle='#1f4d29';g.beginPath();g.moveTo(24,90);g.quadraticCurveTo(24,30,64,22);g.quadraticCurveTo(104,30,104,90);g.lineTo(104,230);g.lineTo(24,230);g.closePath();g.fill();g.strokeStyle='#e8d48a';g.lineWidth=3;g.stroke();});
+  const yaw=QIBLA_YAW;
   for(const s of SPOTS.concat(NAFL_SPOTS)){
-    const yaw=qiblaYaw(s.x,s.z);
-    const rug=new THREE.Mesh(new THREE.PlaneGeometry(0.95,1.8),new THREE.MeshLambertMaterial({map:(s.imam?it:s.nafl?nt:rt).t}));
-    // plane: +Y of texture (top, arch) must point toward the qibla
+    const rug=new THREE.Mesh(new THREE.PlaneGeometry(0.95,1.8),new THREE.MeshPhongMaterial({map:(s.imam?it:s.nafl?nt:rt).t,shininess:8}));
+    // plane: +Y of texture (arch) points the same qibla way for every rug
     rug.rotation.order='YXZ'; rug.rotation.y=yaw+Math.PI; rug.rotation.x=-Math.PI/2;
-    const c=0.3; rug.position.set(s.x+Math.sin(yaw)*c,0.035,s.z+Math.cos(yaw)*c); scene.add(rug);
+    const c=0.28; rug.position.set(s.x+Math.sin(yaw)*c,0.035,s.z+Math.cos(yaw)*c); scene.add(rug);
   }
 }
 
@@ -313,23 +345,102 @@ const board=canvasTex(2048,512,()=>{});
  box(16.3,4.3,0.08,0x5b4630,21,1.9,0.06);}
 
 // ---------- furniture ----------
-function chair(x,z,yaw){const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=yaw; scene.add(g);
-  box(0.5,0.08,0.5,0x333a44,0,0.45,0,g); box(0.5,0.6,0.08,0x333a44,0,0.78,-0.26,g); cyl(0.04,0.04,0.42,0x777777,0,0.22,0,g); return g;}
-function plant(x,z,s){s=s||1; cyl(0.22*s,0.18*s,0.45*s,0x8a5a3c,x,0.22*s,z); sph(0.42*s,0x3f8f4f,x,0.85*s,z);}
-function sofa(x,z,w,yaw,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);box(w,0.45,0.9,c,0,0.22,0,g);box(w,0.5,0.2,c,0,0.65,-0.35,g);return g;}
-// director
-box(2.4,0.75,1.1,0x5a3d22,5,0.375,3.4); box(0.9,0.55,0.05,0x111111,5,1.05,3.25);
-plant(1,1,1.1); plant(9,1,1.1); box(3,2,0.4,0x6b4a2b,5,1,0.25); sofa(2.2,7.6,2.4,Math.PI*0.5,0x6d2d2d);
+function chair(x,z,yaw){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=yaw; scene.add(g);
+  // 5-star base
+  for(let i=0;i<5;i++){const a=i*Math.PI*2/5; box(0.36,0.04,0.06,0x6b7380,Math.sin(a)*0.16,0.05,Math.cos(a)*0.16,g); sph(0.035,0x444b54,Math.sin(a)*0.32,0.04,Math.cos(a)*0.32,g);}
+  cyl(0.03,0.03,0.38,0x8a93a0,0,0.26,0,g);
+  box(0.48,0.07,0.48,0x3a414c,0,0.48,0,g);
+  box(0.46,0.55,0.06,0x4b5563,0,0.78,-0.22,g);
+  box(0.05,0.16,0.28,0x3a414c,0.24,0.58,0,g); box(0.05,0.16,0.28,0x3a414c,-0.24,0.58,0,g);
+  return g;
+}
+function plant(x,z,s){s=s||1; cyl(0.2*s,0.16*s,0.38*s,0xc2b8a5,x,0.19*s,z); cyl(0.16*s,0.13*s,0.12*s,0x5a6b4a,x,0.4*s,z); sph(0.4*s,0x3f9a55,x,0.82*s,z); sph(0.26*s,0x2e7d43,x+0.18*s,0.7*s,z+0.08*s); sph(0.22*s,0x4caf65,x-0.16*s,0.72*s,z-0.1*s);}
+function sofa(x,z,w,yaw,c){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=yaw;scene.add(g);box(w,0.12,0.92,c,0,0.34,0,g);box(w,0.22,0.92,0x2a2f36,0,0.11,0,g);box(w,0.46,0.14,c,0,0.62,-0.4,g);box(0.1,0.28,0.9,c,w/2-0.05,0.5,0,g);box(0.1,0.28,0.9,c,-(w/2-0.05),0.5,0,g);return g;}
+// director — light executive desk
+box(2.6,0.06,1.2,0xe8dcc8,5,0.74,3.45); box(2.5,0.62,1.05,0xf3f1ed,5,0.34,3.45);
+box(0.9,0.5,0.04,0x1a1d22,5,1.12,3.22); box(0.7,0.04,0.08,0x8a93a0,5,0.86,3.22);
+plant(1.15,1.15,1.15); plant(8.85,1.15,1.15); plant(8.7,7.6,0.95);
+box(3.2,1.7,0.28,0xf0eeea,5,0.85,0.2); sofa(2.15,7.5,2.3,Math.PI*0.5,0x4a5560);
+// official portrait of President Tokayev (real photo, CC BY 4.0) + Kazakhstan flag
+(function hangTokayev(){
+  function frameFor(tex,w,h,deep){
+    const g=new THREE.Group();
+    const fw=w+0.1, fh=h+0.1;
+    box(fw,fh,deep,0xc4a44a,0,0,0,g);           // gold frame
+    box(w+0.04,h+0.04,deep*0.7,0xf4f1ea,0,0,deep*0.15,g); // mat
+    if(tex){
+      const photo=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+      photo.position.z=deep*0.55+0.005; g.add(photo);
+    } else {
+      box(w,h,0.01,0x1a3350,0,0,deep*0.55,g);
+    }
+    return g;
+  }
+  function placeFrames(tex){
+    // wall frame, facing into the cabinet (visible in 3D)
+    const wall=frameFor(tex,0.84,1.12,0.06);
+    wall.position.set(5,2.22,0.38); scene.add(wall);
+    // plaque
+    const pl=canvasTex(512,96,(g,w,h)=>{
+      g.fillStyle='#c4a44a'; g.fillRect(0,0,w,h);
+      g.fillStyle='#3a2a10'; g.font='bold 28px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText('Касым-Жомарт Токаев, Президент РК',w/2,h/2-12);
+      g.font='18px sans-serif'; g.fillText('Фото: S. Filippov / European Commission, CC BY 4.0',w/2,h/2+18);
+    });
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.2),new THREE.MeshBasicMaterial({map:pl.t}));
+    plaque.position.set(5,1.52,0.42); scene.add(plaque);
+    // standing frame on the desk — face tilted up so the photo is visible in 2D (top view)
+    const desk=frameFor(tex,0.42,0.56,0.04);
+    desk.position.set(6.35,1.12,3.15);
+    desk.rotation.order='YXZ'; desk.rotation.y=-0.35; desk.rotation.x=-1.05;
+    scene.add(desk);
+  }
+  const loader=new THREE.TextureLoader();
+  loader.load('assets/tokayev-portrait.jpg',tex=>{
+    tex.anisotropy=4;
+    if('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+    else if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding;
+    placeFrames(tex);
+  },undefined,()=>placeFrames(null));
+  // Kazakhstan flag on a stand (drawn, not a generated likeness)
+  const flg=canvasTex(512,256,(g,w,h)=>{
+    g.fillStyle='#00AFCA'; g.fillRect(0,0,w,h);
+    const cx=w*0.36, cy=h*0.46, R=36;
+    g.fillStyle='#FEC50C';
+    g.beginPath();
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16-Math.PI/2, r=i%2?R*0.55:R;
+      const x=cx+Math.cos(a)*r, y=cy-14+Math.sin(a)*r;
+      if(i===0)g.moveTo(x,y); else g.lineTo(x,y);
+    }
+    g.closePath(); g.fill();
+    g.beginPath(); g.arc(cx,cy-14,16,0,Math.PI*2); g.fill();
+    // stylised golden eagle
+    g.beginPath();
+    g.moveTo(cx,cy+8); g.quadraticCurveTo(cx-50,cy+28,cx-20,cy+4);
+    g.quadraticCurveTo(cx-8,cy-2,cx,cy+6);
+    g.quadraticCurveTo(cx+8,cy-2,cx+20,cy+4);
+    g.quadraticCurveTo(cx+50,cy+28,cx,cy+8);
+    g.fill();
+    g.beginPath(); g.moveTo(cx,cy+6); g.lineTo(cx-6,cy+22); g.lineTo(cx,cy+16); g.lineTo(cx+6,cy+22); g.closePath(); g.fill();
+  });
+  const pole=cyl(0.03,0.03,2.2,0xc4a44a,1.25,1.1,1.55);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(1.15,0.58),new THREE.MeshPhongMaterial({map:flg.t,side:THREE.DoubleSide,shininess:12}));
+  flag.position.set(1.25+0.58,1.85,1.55); scene.add(flag);
+  cyl(0.12,0.12,0.06,0x8a93a0,1.25,0.03,1.55);
+})();
 // reception
-box(3.6,1.05,0.9,0xf2f2f2,5,0.52,25); box(3.6,0.06,1.1,0x8a5a3c,5,1.07,25);
-sofa(2,28.6,2.2,Math.PI,0x2f5d8a); sofa(8,28.6,2.2,Math.PI,0x2f5d8a); plant(0.8,23,1); plant(9.3,23,1);
+box(3.8,0.06,1.15,0xf7f3ec,5,1.08,25); box(3.7,0.96,0.95,0xf2f4f6,5,0.54,25);
+sofa(2,28.6,2.2,Math.PI,0x3d5a73); sofa(8,28.6,2.2,Math.PI,0x3d5a73); plant(0.8,23,1.05); plant(9.3,23,1.05); plant(5,28.8,0.85);
 {const t=canvasTex(1024,256,(g,w,h)=>{g.fillStyle='#14212e';g.fillRect(0,0,w,h);g.fillStyle='#ffd77a';g.font='bold 92px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Офис моих ботов',w/2,h/2);});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,0.9),new THREE.MeshBasicMaterial({map:t.t})); m.position.set(5,2.0,22.6); scene.add(m);}
 // meeting room
-box(4,0.75,1.6,0x8a6a4a,5,0.375,15.5); for(let i=0;i<3;i++){chair(3.6+i*1.4,14.2,0);chair(3.6+i*1.4,16.8,Math.PI);} plant(1,11.5); plant(9,19.5);
+box(4.2,0.06,1.7,0xf3efe8,5,0.76,15.5); box(4.0,0.64,1.5,0xffffff,5,0.38,15.5);
+for(let i=0;i<3;i++){chair(3.6+i*1.4,14.2,0);chair(3.6+i*1.4,16.8,Math.PI);} plant(1,11.5,1.05); plant(9,19.5,1.05);
 // lounge
-sofa(35,20,3,Math.PI*0.5,0x4a7a5a); sofa(41,20,3,-Math.PI*0.5,0x4a7a5a); box(1.6,0.4,1,0x8a6a4a,38,0.2,20); cyl(0.25,0.25,1.2,0x7fb8e8,43,0.6,16); plant(33,29); plant(43,29); plant(33,16);
-sofa(38,27,3,0,0x7a5a3a);
+sofa(35,20,3,Math.PI*0.5,0x4e6e5c); sofa(41,20,3,-Math.PI*0.5,0x4e6e5c); box(1.7,0.08,1.05,0xf3efe8,38,0.42,20); box(1.5,0.32,0.9,0xffffff,38,0.2,20); cyl(0.22,0.22,1.15,0xb9d4ea,43,0.58,16); plant(33,29,1.1); plant(43,29,1.1); plant(33,16,1); plant(42.5,17,0.85);
+sofa(38,27,3,0,0x6a5340);
 // namazkhana extras: shoe rack near door, book shelf
 box(0.4,0.5,1.6,0x6b4a2b,31.5,0.25,8.8); box(1.6,1.2,0.35,0x6b4a2b,34,0.6,12.7);
 
@@ -345,26 +456,57 @@ const DEPTS={
 };
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 for(const k in DEPTS){const D=DEPTS[k]; if(D.x0===undefined) continue; const zc=D.z0+2.5;
-  box(7,0.06,1.5,0xf7f7f7,D.x0+3.5,0.75,zc); box(6.8,0.72,1.3,0xb8bec6,D.x0+3.5,0.36,zc);
-  box(7,0.04,0.06,D.color,D.x0+3.5,0.79,zc-0.75); box(7,0.04,0.06,D.color,D.x0+3.5,0.79,zc+0.75);}
+  box(7.2,0.05,1.6,0xf6f3ed,D.x0+3.5,0.76,zc); box(7.0,0.68,1.35,0xffffff,D.x0+3.5,0.36,zc);
+  box(7.2,0.03,0.05,D.color,D.x0+3.5,0.80,zc-0.8); box(7.2,0.03,0.05,D.color,D.x0+3.5,0.80,zc+0.8);
+}
+// light glass partitions between open-office bays
+glassWall(20.4,4.2,20.4,11.2,2.15); glassWall(20.4,13.2,20.4,20.2,2.15); glassWall(20.4,22.2,20.4,29.0,2.15);
+glassWall(12.2,12.4,29.6,12.4,2.15); glassWall(12.2,21.4,29.6,21.4,2.15);
 
-// ---------- humanoid ----------
-const SKIN=0xe0b48a, PANTS=0x2d3440;
+// ---------- humanoid (same joint layout so namaz poses stay correct) ----------
+const SKIN=0xe2b48a, PANTS=0x2a3140;
+function jnt(r,c,parent,x,y,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(c)); if(x||y||z)m.position.set(x||0,y||0,z||0); (parent||scene).add(m); return m;}
+function bone(r,h,c,parent,y){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*0.92,h,10),mat(c)); m.position.y=y; (parent||scene).add(m); return m;}
 function makeHuman(color){
   const root=new THREE.Group(); const pelvis=new THREE.Group(); root.add(pelvis);
-  box(0.36,0.16,0.22,PANTS,0,0,0,pelvis);
+  // hips / pelvis
+  const hips=new THREE.Mesh(new THREE.SphereGeometry(0.13,10,8),mat(PANTS)); hips.scale.set(1.35,0.7,0.9); pelvis.add(hips);
+  box(0.34,0.16,0.2,PANTS,0,0.02,0,pelvis);
   const spine=new THREE.Group(); pelvis.add(spine);
-  box(0.42,0.6,0.24,color,0,0.32,0,spine);
+  // abdomen + chest (torso)
+  const belly=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.17,0.26,10),mat(color)); belly.position.set(0,0.16,0); spine.add(belly);
+  const chest=new THREE.Mesh(new THREE.SphereGeometry(0.2,10,8),mat(color)); chest.scale.set(1.15,0.85,0.72); chest.position.set(0,0.40,0.01); spine.add(chest);
+  // neck
+  bone(0.055,0.12,SKIN,spine,0.58);
   const head=new THREE.Group(); head.position.set(0,0.64,0); head.rotation.order='YXZ'; spine.add(head);
-  sph(0.15,SKIN,0,0.15,0,head);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.155,14,8,0,Math.PI*2,0,Math.PI/2.2),mat(0xffffff)); cap.position.set(0,0.17,0); head.add(cap);
-  sph(0.025,0x111111,0.055,0.17,0.135,head); sph(0.025,0x111111,-0.055,0.17,0.135,head);
-  box(0.05,0.05,0.07,0xd09a70,0,0.13,0.15,head); // nose -> shows facing
-  box(0.16,0.03,0.08,0xffffff,0,0.27,0.1,head); // cap front mark (visible from above)
-  const arm=(sx)=>{const sh=new THREE.Group(); sh.position.set(0.27*sx,0.56,0); spine.add(sh); box(0.11,0.3,0.11,color,0,-0.15,0,sh);
-    const el=new THREE.Group(); el.position.set(0,-0.3,0); sh.add(el); box(0.1,0.27,0.1,color,0,-0.135,0,el); sph(0.06,SKIN,0,-0.3,0,el); return {sh,el};};
-  const leg=(sx)=>{const hp=new THREE.Group(); hp.position.set(0.1*sx,-0.03,0); pelvis.add(hp); box(0.15,0.45,0.16,PANTS,0,-0.225,0,hp);
-    const kn=new THREE.Group(); kn.position.set(0,-0.45,0); hp.add(kn); box(0.13,0.42,0.14,PANTS,0,-0.21,0,kn); box(0.12,0.07,0.26,0x222222,0,-0.43,0.06,kn); return {hp,kn};};
+  const cranium=new THREE.Mesh(new THREE.SphereGeometry(0.155,14,12),mat(SKIN)); cranium.scale.set(0.95,1.08,1.0); cranium.position.set(0,0.16,0.01); head.add(cranium);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,8,0,Math.PI*2,0,Math.PI/2.15),mat(0xf4f6f8)); cap.position.set(0,0.18,0); head.add(cap);
+  jnt(0.028,0x1a1a1a,head,0.055,0.18,0.13); jnt(0.028,0x1a1a1a,head,-0.055,0.18,0.13);
+  // ears
+  jnt(0.03,SKIN,head,0.145,0.15,0); jnt(0.03,SKIN,head,-0.145,0.15,0);
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.03,8,6),mat(0xd09a70)); nose.scale.set(0.7,0.9,1.3); nose.position.set(0,0.13,0.15); head.add(nose);
+  box(0.16,0.025,0.07,0xffffff,0,0.28,0.1,head); // cap mark, visible from above
+  const arm=(sx)=>{
+    const sh=new THREE.Group(); sh.position.set(0.27*sx,0.56,0); spine.add(sh);
+    jnt(0.075,color,sh,0,0,0);
+    bone(0.055,0.28,color,sh,-0.15);
+    const el=new THREE.Group(); el.position.set(0,-0.3,0); sh.add(el);
+    jnt(0.05,SKIN,el,0,0,0);
+    bone(0.045,0.26,color,el,-0.135);
+    jnt(0.042,SKIN,el,0,-0.28,0); // hand
+    return {sh,el};
+  };
+  const leg=(sx)=>{
+    const hp=new THREE.Group(); hp.position.set(0.1*sx,-0.03,0); pelvis.add(hp);
+    jnt(0.08,PANTS,hp,0,0,0);
+    bone(0.07,0.42,PANTS,hp,-0.225);
+    const kn=new THREE.Group(); kn.position.set(0,-0.45,0); hp.add(kn);
+    jnt(0.06,PANTS,kn,0,0,0);
+    bone(0.058,0.4,PANTS,kn,-0.21);
+    // shoe
+    const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.07,0.26),mat(0x1c1c1c)); shoe.position.set(0,-0.43,0.06); kn.add(shoe);
+    return {hp,kn};
+  };
   const L=arm(1), R=arm(-1), LL=leg(1), RL=leg(-1);
   const mushaf=new THREE.Group(); box(0.3,0.03,0.22,0x135e3a,0,0,0,mushaf); box(0.27,0.02,0.2,0xfaf6e8,0,0.025,0,mushaf); box(0.02,0.035,0.22,0xd4af37,0,0.03,0,mushaf);
   mushaf.position.set(0,0.95,0.42); mushaf.rotation.x=-0.7; mushaf.visible=false; root.add(mushaf);
@@ -399,21 +541,20 @@ const deptCount={};
 for(const name of Object.keys(BOTDATA)){
   const [dept,role,tasks]=BOTDATA[name]; const D=DEPTS[dept];
   const h=makeHuman(D.color);
-  const b={name,dept,role,tasks,h,P:Object.assign({},POSES.chair),pose:'chair',x:0,z:0,yaw:0,state:'work',task:tasks[0],timer:20+Math.random()*120,path:[],walkPh:0,lastAyah:null};
+  const b={name,dept,role,tasks,h,P:Object.assign({},POSES.chair),pose:'chair',x:0,z:0,yaw:0,state:'free',task:'',timer:0,path:[],walkPh:0,lastAyah:null,liveState:'idle',liveTask:'',liveAt:null};
   if(dept==='dir'){b.seat={x:5,z:2.6,yaw:0}; b.place='Кабинет директора'; b.director=true;}
   else if(name==='Календарь'){b.seat={x:5,z:24.25,yaw:0}; b.place='Ресепшн'; b.reception=true;}
   else { const i=deptCount[dept]=(deptCount[dept]||0); deptCount[dept]++; const zc=D.z0+2.5, col=i%4, rowA=i<4;
     b.seat={x:D.x0+0.95+col*1.7, z:rowA?zc-1.15:zc+1.15, yaw:rowA?0:Math.PI}; b.aisleZ=rowA?D.z0+0.3:D.z0+4.7; b.place=D.name+' · место '+(i+1);
     // monitor
-    const mz=rowA?zc-0.35:zc+0.35; box(0.6,0.38,0.04,0x111111,b.seat.x,1.0,mz); box(0.08,0.2,0.08,0x444444,b.seat.x,0.85,mz);
+    const mz=rowA?zc-0.35:zc+0.35; box(0.62,0.36,0.03,0x1a1d22,b.seat.x,1.05,mz); box(0.06,0.22,0.06,0x8a93a0,b.seat.x,0.84,mz); box(0.28,0.02,0.12,0x8a93a0,b.seat.x,0.79,mz);
   }
   chair(b.seat.x+Math.sin(b.seat.yaw)*-0.05,b.seat.z+Math.cos(b.seat.yaw)*-0.05,b.seat.yaw);
   b.x=b.seat.x; b.z=b.seat.z; b.yaw=b.seat.yaw;
   h.root.position.set(b.x,0,b.z); h.root.rotation.y=b.yaw; scene.add(h.root);
   h.root.traverse(o=>{if(o.isMesh){o.userData.bot=b; pickables.push(o);}});
   applyPose(h,b.P);
-  const el=document.createElement('div'); el.className='lbl'+(b.director?' dir':''); el.style.borderLeftColor=hex(D.color); el.textContent=(b.director?'👔 ':'')+name; el.onclick=()=>openCard(b); labelsEl.appendChild(el); b.el=el;
-  if(Math.random()<0.45){b.state='free';}
+  const el=document.createElement('div'); el.className='lbl'+(b.director?' dir':''); el.style.borderLeftColor=hex(D.color); el.textContent=(b.director?'👔 ':'')+name; el.onclick=()=>focusBot(b); labelsEl.appendChild(el); b.el=el;
   bots.push(b);
 }
 const byName=n=>bots.find(b=>b.name===n);
@@ -459,15 +600,20 @@ function prayerStatus(){
   if(s.after) return s.label;
   return prayer.name+' · '+s.type+' · ракаат '+s.r+' из '+s.n+' · '+s.label;
 }
+function fmtLiveAt(iso){
+  if(!iso) return '';
+  const d=new Date(iso); if(isNaN(d)) return '';
+  const p=aParts(d.getTime());
+  return pad(p.hh)+':'+pad(p.mi)+' '+pad(p.d)+'.'+pad(p.m);
+}
 function botStatus(b){
-  if(b.director) return 'Директор · '+b.task;
   if(b.nafl) return naflBotStatus(b);
   if(b.state==='pray') return prayerStatus()+(prayer&&b===prayer.group[0]?' (имам)':'');
   if(b.state==='toPray') return (prayer?prayer.name:'Намаз')+' · идёт в намазхану';
   if(b.returning) return 'Возвращается на рабочее место';
-  if(b.state==='work') return 'В работе: '+b.task;
-  if(prayer) return 'Свободен · хатм на паузе — идёт намаз';
-  const [s,a]=ayahOf(khatm.i); return 'Свободен · читает Мусхаф · хатм '+s+':'+a+' ('+SURA[s-1]+')';
+  const when=b.liveAt?(' · был активен '+fmtLiveAt(b.liveAt)):'';
+  if(b.liveState==='working'||b.state==='work') return 'В работе'+(b.liveTask||b.task?': '+(b.liveTask||b.task):'')+when;
+  return 'Ожидает'+when;
 }
 // ---------- nafl prayer (individual, no imam, no adhan/iqama) ----------
 const naflUI={msg:'',msgT:0};
@@ -517,21 +663,12 @@ function simulate(dtReal){
   const dt=dtReal*speed; const prev=simMs; simMs+=dt*1000;
   // scheduled prayers
   if(!prayer){ for(const day of [0,1]) for(const e of scheduleFor(prev+day*864e5)) if(e.pray&&e.ms>prev&&e.ms<=simMs){startPrayer(e.key);break;} }
-  // bots state machine
-  let readers=0;
+  // movement only — work/idle come from the live status feed, never invented here
   for(const b of bots){
-    if(b.state==='work'||b.state==='free'){
-      b.timer-=dt; if(b.timer<=0){ if(b.director){b.task=b.tasks[(b.tasks.indexOf(b.task)+1)%b.tasks.length]; b.timer=90+Math.random()*120;}
-        else if(b.state==='work'){b.state='free';b.timer=90+Math.random()*240;} else {b.state='work'; b.task=b.tasks[Math.floor(Math.random()*b.tasks.length)]; b.timer=60+Math.random()*200;} }
-      if(b.state==='free'&&!b.director&&!prayer&&!b.path.length) readers++;
-    }
-    // movement
     if(b.path.length){ const sp=1.4*dt; let rem=sp; while(rem>0&&b.path.length){const t=b.path[0], dx=t.x-b.x, dz=t.z-b.z, d=Math.hypot(dx,dz); if(d<1e-4){b.path.shift();continue;} b.yaw=Math.atan2(dx,dz); if(d<=rem){b.x=t.x;b.z=t.z;rem-=d;b.path.shift();} else {b.x+=dx/d*rem;b.z+=dz/d*rem;rem=0;}}
       b.walkPh+=dt*7; if(!b.path.length){ if(b.state==='toPray') b.state='atSpot'; if(b.returning){b.returning=false; b.yaw=b.seat.yaw;} } }
   }
   simulateNafl(dt);
-  // khatm (paused during prayer)
-  if(!prayer&&readers>0){ khatm.acc+=dt*readers/30; while(khatm.acc>=1){khatm.acc-=1; khatm.i++; if(khatm.i>=TOTAL_AYAT){khatm.i=0;khatm.done++;} } }
   // prayer phases
   if(prayer){
     if(prayer.phase==='gather'){ prayer.gt+=dt; const all=prayer.group.every(b=>b.state==='atSpot'); if(all||prayer.gt>120){snapToSpots();} }
@@ -551,15 +688,14 @@ function updateBots(dtReal){
     else if(b.state==='pray'&&step) target=POSES[step.pose];
     else if(b.state==='atSpot') target=POSES.stand;
     else if(b.nafl){const ns=naflStep(b); target=ns?POSES[ns.pose]:POSES.stand;}
-    else if(b.state==='free'&&!prayer&&!b.director) target=POSES.read;
     else target=POSES.chair;
     lerpPose(b.P,target,k);
     const P=Object.assign({},b.P);
     if(walking){const s=Math.sin(b.walkPh); P.lh=0.5*s; P.rh=-0.5*s; P.lk=Math.max(0,-s)*0.7; P.rk=Math.max(0,s)*0.7; P.lsx=-0.4*s; P.rsx=0.4*s; P.le=-0.2;P.re=-0.2;}
     else if(target===POSES.chair&&b.state==='work'){const s=Math.sin(performance.now()/120+b.x*3); P.le+=0.08*s; P.re-=0.08*s;}
     applyPose(b.h,P);
-    // facing: at prayer spot -> strictly toward the mihrab (vector from worshipper to mihrab)
-    if((b.state==='pray'||b.state==='atSpot'||b.nafl)&&!walking) b.yaw=qiblaYaw(b.x,b.z);
+    // facing: at prayer spot -> the same qibla direction for everyone (not toward the imam)
+    if((b.state==='pray'||b.state==='atSpot'||b.nafl)&&!walking) b.yaw=QIBLA_YAW;
     else if(!walking&&!b.returning&&(b.state==='work'||b.state==='free')&&b.x===b.seat.x&&b.z===b.seat.z) b.yaw=b.seat.yaw;
     b.h.root.position.set(b.x,0,b.z); b.h.root.rotation.y=b.yaw;
     b.h.mushaf.visible=(target===POSES.read);
@@ -568,7 +704,7 @@ function updateBots(dtReal){
   // qibla lines
   const show=document.getElementById('qlines').checked && prayer && prayer.phase==='pray';
   const nl=naflBots().filter(b=>b.nafl.phase!=='walk'); const showN=document.getElementById('qlines').checked;
-  qLines.forEach((l,i)=>{const b=i<9?(prayer&&prayer.group[i]):nl[i-9]; if((i<9?show:showN)&&b){const a=l.geometry.attributes.position; a.setXYZ(0,b.x,0.06,b.z); a.setXYZ(1,MIHRAB.x,0.06,MIHRAB.z); a.needsUpdate=true; l.computeLineDistances(); l.visible=true;} else l.visible=false;});
+  qLines.forEach((l,i)=>{const b=i<9?(prayer&&prayer.group[i]):nl[i-9]; if((i<9?show:showN)&&b){const a=l.geometry.attributes.position; a.setXYZ(0,b.x,0.06,b.z); a.setXYZ(1,b.x+AX.x*2.2,0.06,b.z+AX.z*2.2); a.needsUpdate=true; l.computeLineDistances(); l.visible=true;} else l.visible=false;});
 }
 
 // ---------- cameras & controls ----------
@@ -597,6 +733,7 @@ function groundPoint(cx,cy){
   return ray.ray.intersectPlane(_plane,_hit)?_hit.clone():null;
 }
 function zoom(f,cx,cy){
+  stopFly();
   const p0=(cx!=null&&cy!=null)?groundPoint(cx,cy):null;
   if(mode==='3d') orbit.dist=Math.min(ZLIM.dmax,Math.max(ZLIM.dmin,orbit.dist*f));
   else topv.h=Math.min(ZLIM.hmax,Math.max(ZLIM.hmin,topv.h*f));
@@ -611,6 +748,7 @@ function zoom(f,cx,cy){
   }
 }
 function panBy(dx,dy){
+  if(dx||dy) stopFly();
   if(mode==='3d'){
     const s=orbit.dist*0.0015;
     orbit.tx-=(dx*Math.cos(orbit.az)+dy*Math.sin(orbit.az))*s;
@@ -624,13 +762,29 @@ function zoomStep(dir){
   const r=view.getBoundingClientRect();
   zoom(Math.pow(1.25,dir), r.left+r.width/2, r.top+r.height/2);
 }
-function resetCam(){
-  if(mode==='3d') Object.assign(orbit,{az:ORBIT0.az,el:ORBIT0.el,dist:ORBIT0.dist,tx:ORBIT0.tx,tz:ORBIT0.tz});
-  else Object.assign(topv,{cx:TOP0.cx,cz:TOP0.cz,h:TOP0.h});
-  updateCams();
+let camAnim=null;
+function stopFly(){camAnim=null;}
+function lerpNum(a,b,e){return a+(b-a)*e;}
+function tickCamAnim(dt){
+  if(!camAnim) return;
+  camAnim.t+=dt; const u=Math.min(1,camAnim.t/camAnim.dur); const e=u*u*(3-2*u);
+  const A=camAnim.from, B=camAnim.to;
+  if(camAnim.kind==='3d'){ orbit.az=lerpNum(A.az,B.az,e); orbit.el=lerpNum(A.el,B.el,e); orbit.dist=lerpNum(A.dist,B.dist,e); orbit.tx=lerpNum(A.tx,B.tx,e); orbit.tz=lerpNum(A.tz,B.tz,e); }
+  else { topv.cx=lerpNum(A.cx,B.cx,e); topv.cz=lerpNum(A.cz,B.cz,e); topv.h=lerpNum(A.h,B.h,e); }
+  if(u>=1) camAnim=null;
 }
-document.getElementById('zIn').onclick=()=>zoomStep(-1);
-document.getElementById('zOut').onclick=()=>zoomStep(1);
+function flyTo(x,z){
+  if(mode==='3d') camAnim={kind:'3d',t:0,dur:0.85,from:{az:orbit.az,el:orbit.el,dist:orbit.dist,tx:orbit.tx,tz:orbit.tz},to:{az:orbit.az,el:0.52,dist:6.2,tx:x,tz:z}};
+  else camAnim={kind:'top',t:0,dur:0.85,from:{cx:topv.cx,cz:topv.cz,h:topv.h},to:{cx:x,cz:z,h:4.6}};
+}
+function focusBot(b){ if(!b) return; flyTo(b.x,b.z); openCard(b); }
+function resetCam(){
+  stopFly();
+  if(mode==='3d') camAnim={kind:'3d',t:0,dur:0.7,from:{az:orbit.az,el:orbit.el,dist:orbit.dist,tx:orbit.tx,tz:orbit.tz},to:{az:ORBIT0.az,el:ORBIT0.el,dist:ORBIT0.dist,tx:ORBIT0.tx,tz:ORBIT0.tz}};
+  else camAnim={kind:'top',t:0,dur:0.7,from:{cx:topv.cx,cz:topv.cz,h:topv.h},to:{cx:TOP0.cx,cz:TOP0.cz,h:TOP0.h}};
+}
+document.getElementById('zIn').onclick=()=>{stopFly(); zoomStep(-1);};
+document.getElementById('zOut').onclick=()=>{stopFly(); zoomStep(1);};
 document.getElementById('zReset').onclick=()=>resetCam();
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
 cvs.addEventListener('pointerdown',e=>{
@@ -653,13 +807,24 @@ cvs.addEventListener('pointermove',e=>{
   }
   p.x=e.clientX; p.y=e.clientY;
   const pan=(p.b===2||p.b===1||p.shift);
+  if(dx||dy) stopFly();
   if(mode==='3d'&&!pan){orbit.az-=dx*0.006; orbit.el=Math.min(1.5,Math.max(0.12,orbit.el+dy*0.005));}
   else panBy(dx,dy);
 });
-cvs.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId); if(ptrs.size<2){pinch0=0;pinchMid=null;} if(moved<6&&downPos) pick(e.clientX,e.clientY); downPos=null;});
+let lastTap={t:0,x:0,y:0};
+cvs.addEventListener('pointerup',e=>{
+  ptrs.delete(e.pointerId); if(ptrs.size<2){pinch0=0;pinchMid=null;}
+  if(moved<6&&downPos){
+    const now=performance.now();
+    if(now-lastTap.t<350 && Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<22){ lastTap.t=0; resetCam(); }
+    else { lastTap={t:now,x:e.clientX,y:e.clientY}; pick(e.clientX,e.clientY); }
+  }
+  downPos=null;
+});
 cvs.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId); if(ptrs.size<2){pinch0=0;pinchMid=null;}});
 cvs.addEventListener('wheel',e=>{e.preventDefault(); zoom(Math.exp(e.deltaY*0.001), e.clientX, e.clientY);},{passive:false});
-function pick(cx,cy){const r=view.getBoundingClientRect(); const v=new THREE.Vector2(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1); updateCams(); ray.setFromCamera(v,camera()); const hit=ray.intersectObjects(pickables,false)[0]; if(hit) openCard(hit.object.userData.bot);}
+cvs.addEventListener('dblclick',e=>{e.preventDefault(); resetCam();});
+function pick(cx,cy){const r=view.getBoundingClientRect(); const v=new THREE.Vector2(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1); updateCams(); ray.setFromCamera(v,camera()); const hit=ray.intersectObjects(pickables,false)[0]; if(hit) focusBot(hit.object.userData.bot);}
 
 // ---------- card ----------
 let cardBot=null;
@@ -683,31 +848,32 @@ function updatePanel(){
   const pb=document.getElementById('prayerBox');
   if(prayer){pb.style.display='block'; document.getElementById('pStatus').textContent=prayerStatus(); const im=prayer.group[0]; document.getElementById('pSub').textContent='Имам: '+im.name+' · джамаат: '+prayer.group.length+' ботов · шаг '+(prayer.phase==='pray'?(prayer.idx+1)+'/'+prayer.steps.length:'—');} else pb.style.display='none';
   const [s,a]=ayahOf(khatm.i); const pct=khatm.i/TOTAL_AYAT*100;
-  const readers=bots.filter(b=>b.state==='free'&&!b.director&&!b.path.length).length;
   document.getElementById('khatmTitle').textContent='Сура '+s+' «'+SURA[s-1]+'», аят '+a+'/'+AYAT[s-1]+' · '+pct.toFixed(2)+'%';
   document.getElementById('khatmBar').style.width=pct.toFixed(2)+'%';
-  document.getElementById('khatmSub').textContent=(prayer?'Хатм на паузе — идёт намаз. ':'Читают сейчас: '+readers+' бот(ов). ')+'Прочитано '+khatm.i+' из '+TOTAL_AYAT+' аятов (1:1 Аль-Фатиха → 114:6 Ан-Нас). Завершённых хатмов: '+khatm.done+'.';
-  document.getElementById('tasks').innerHTML=bots.map(b=>'<div class="t"><span class="dot" style="background:'+hex(DEPTS[b.dept].color)+'"></span><span><b>'+b.name+'</b> — '+botStatus(b)+'</span></div>').join('');
+  document.getElementById('khatmSub').textContent=(prayer?'Хатм на паузе — идёт намаз. ':'')+'Прочитано '+khatm.i+' из '+TOTAL_AYAT+' аятов (1:1 Аль-Фатиха → 114:6 Ан-Нас). Завершённых хатмов: '+khatm.done+'.';
+  document.getElementById('tasks').innerHTML=bots.map(b=>'<div class="t '+(b.liveState==='working'||b.state==='work'?'work':'idle')+'"><span class="dot" style="background:'+hex(DEPTS[b.dept].color)+'"></span><span><b>'+b.name+'</b> — '+botStatus(b)+'</span></div>').join('');
+  updateLiveStamp();
   const nb=naflBots(), nbox=document.getElementById('naflBox');
   if(nb.length){nbox.style.display='block'; document.getElementById('nStatus').textContent=NAFL_STATUS+' · совершают '+nb.length+' бот(ов), каждый отдельно, без имама';
     document.getElementById('nSub').innerHTML=nb.map(b=>'<div>• <b>'+b.name+'</b> — '+naflBotStatus(b).replace(NAFL_STATUS+' · ','')+'</div>').join('')+(naflUI.msg?'<div style="margin-top:4px;color:#ffd77a">'+naflUI.msg+'</div>':'');}
   else {nbox.style.display='none'; naflUI.msg='';}
   document.getElementById('naflBtn').title='Свободных сейчас: '+bots.filter(isFreeForNafl).length;
   if(cardBot) document.getElementById('cStatus').textContent=botStatus(cardBot);
-  drawBoard(s,a,pct,readers);
+  drawBoard(s,a,pct,0);
 }
 function drawBoard(s,a,pct,readers){
   const g=board.g, w=2048, h=512; g.fillStyle='#1c3a2c'; g.fillRect(0,0,w,h);
-  g.fillStyle='#ffe9a8'; g.font='bold 54px sans-serif'; g.textAlign='left'; g.textBaseline='top'; g.fillText('ДОСКА ЗАДАЧ',40,24);
+  g.fillStyle='#ffe9a8'; g.font='bold 54px sans-serif'; g.textAlign='left'; g.textBaseline='top'; g.fillText('БОТЫ · СЕЙЧАС',40,24);
   g.font='30px sans-serif'; g.fillStyle='#d8efe2';
-  const work=bots.filter(b=>b.state==='work'&&!b.director).slice(0,10);
-  g.fillText('В работе ('+bots.filter(b=>b.state==='work'&&!b.director).length+'):',40,100);
-  work.forEach((b,i)=>{g.fillStyle=hex(DEPTS[b.dept].color); g.fillRect(40+(i>=5?560:0),148+(i%5)*64,14,40); g.fillStyle='#fff'; g.font='26px sans-serif'; g.fillText((b.name+' — '+b.task).slice(0,38),64+(i>=5?560:0),152+(i%5)*64);});
+  const work=bots.filter(b=>b.liveState==='working'||b.state==='work').slice(0,10);
+  g.fillText('В работе ('+work.length+'):',40,100);
+  work.forEach((b,i)=>{g.fillStyle=hex(DEPTS[b.dept].color); g.fillRect(40+(i>=5?560:0),148+(i%5)*64,14,40); g.fillStyle='#fff'; g.font='26px sans-serif'; g.fillText((b.name+' — '+(b.liveTask||b.task||'в работе')).slice(0,38),64+(i>=5?560:0),152+(i%5)*64);});
+  if(!work.length){g.fillStyle='#9fb3c8'; g.font='26px sans-serif'; g.fillText('Сейчас никто не отмечен как «в работе»',40,160);}
   const x0=1200; g.fillStyle='#ffe9a8'; g.font='bold 48px sans-serif'; g.fillText('ОБЩИЙ ХАТМ',x0,24);
   g.font='bold 40px sans-serif'; g.fillStyle='#fff'; g.fillText('Сура '+s+' «'+SURA[s-1]+'»',x0,100); g.fillText('Аят '+a+' из '+AYAT[s-1],x0,152);
   g.fillStyle='#0d2219'; g.fillRect(x0,220,800,46); g.fillStyle='#7ed957'; g.fillRect(x0,220,800*pct/100,46);
   g.fillStyle='#fff'; g.font='bold 36px sans-serif'; g.fillText(pct.toFixed(2)+'%  ·  '+khatm.i+'/'+TOTAL_AYAT,x0,284);
-  g.font='28px sans-serif'; g.fillStyle='#d8efe2'; g.fillText(prayer?'Пауза: идёт намаз':'Читают: '+readers+' ботов',x0,340); g.fillText('Завершено хатмов: '+khatm.done,x0,385);
+  g.font='28px sans-serif'; g.fillStyle='#d8efe2'; g.fillText(prayer?'Пауза: идёт намаз':'Хатм — общая доска офиса',x0,340); g.fillText('Завершено хатмов: '+khatm.done,x0,385);
   if(prayer){g.fillStyle='#ffd77a'; g.font='bold 30px sans-serif'; g.fillText(prayerStatus().slice(0,52),x0,440);}
   else {const nn=bots.filter(b=>b.nafl).length; if(nn){g.fillStyle='#9fe8bf'; g.font='bold 30px sans-serif'; g.fillText(NAFL_STATUS+': '+nn+' ботов',x0,440);}}
   board.t.needsUpdate=true;
@@ -723,25 +889,63 @@ function updateLabels(){
 }
 
 // ---------- loop ----------
+let liveStatus=null, liveFetchedAt=0;
 let last=performance.now(), panelT=0, saveT=0;
 function frame(now){
   const dt=Math.min(0.1,(now-last)/1000); last=now;
-  simulate(dt); updateBots(dt); updateCams();
+  simulate(dt); updateBots(dt); tickCamAnim(dt); updateCams();
   renderer.render(scene,camera()); updateLabels();
   panelT+=dt; if(panelT>0.25){panelT=0; updatePanel();}
   saveT+=dt; if(saveT>3){saveT=0; saveKhatm();}
   requestAnimationFrame(frame);
 }
-resize(); sendNafl(7); updatePanel(); requestAnimationFrame(frame);
+resize(); updatePanel(); requestAnimationFrame(frame);
 window.addEventListener('beforeunload',saveKhatm);
 
-// ---------- auto update (http only) ----------
+// ---------- live status feed + auto update (http only) ----------
+function applyLiveStatus(){
+  const byName={};
+  if(liveStatus&&liveStatus.agents){
+    for(const a of liveStatus.agents){
+      byName[a.name]=a;
+      if(a.profile_name) byName[a.profile_name]=a;
+      if(a.names) for(const n of a.names) byName[n]=a;
+    }
+  }
+  for(const b of bots){
+    if(b.state==='pray'||b.state==='toPray'||b.nafl||b.returning||b.path.length) continue;
+    const a=byName[b.name];
+    if(!a){ b.liveState='idle'; b.liveTask=''; b.liveAt=null; b.state='free'; b.task=''; continue; }
+    b.liveState=a.state==='working'?'working':'idle';
+    b.liveTask=a.task||'';
+    b.liveAt=a.last_active||null;
+    if(b.liveState==='working'){ b.state='work'; b.task=b.liveTask; }
+    else { b.state='free'; b.task=''; }
+  }
+}
+function updateLiveStamp(){
+  const el=document.getElementById('liveStamp'); if(!el) return;
+  if(!liveStatus||!liveStatus.updated_at){ el.textContent='обновлено — нет данных, все показаны как ожидающие'; el.className=''; return; }
+  const d=new Date(liveStatus.updated_at); const p=aParts(isNaN(d)?Date.now():d.getTime());
+  const age=Date.now()-(liveStatus.updated_ms||d.getTime()||0);
+  const stale=age>15*60*1000;
+  el.textContent='обновлено '+pad(p.hh)+':'+pad(p.mi)+(stale?' · данные устарели, цикл на сервере, возможно, остановлен':'');
+  el.className=stale?'stale':'';
+}
+function loadStatus(){
+  fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.agents) return;
+    liveStatus=d; liveFetchedAt=Date.now(); applyLiveStatus(); updateLiveStamp(); updatePanel();
+  }).catch(()=>{});
+}
 if(/^https?:$/.test(location.protocol)){
+  loadStatus();
+  setInterval(loadStatus,60000);
   setInterval(()=>{ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{const v=parseInt(t,10); if(v&&v>BUILD) location.reload();}).catch(()=>{}); },60000);
 }
 
 // test / debug hooks
-window.__office={BUILD,bots,sendNafl,naflSeek,NAFL_SPOTS,naflStatus:()=>naflBots().map(b=>b.name+': '+botStatus(b)),startPrayer,seekStep,snapToSpots,endPrayer,setView,setSpeed,openCard:n=>openCard(byName(n)),orbit,topv,zoom,zoomStep,resetCam,groundPoint,ZLIM,ORBIT0,TOP0,
+window.__office={BUILD,bots,sendNafl,naflSeek,NAFL_SPOTS,naflStatus:()=>naflBots().map(b=>b.name+': '+botStatus(b)),startPrayer,seekStep,snapToSpots,endPrayer,setView,setSpeed,openCard:n=>openCard(byName(n)),focusBot:n=>focusBot(byName(n)),orbit,topv,zoom,zoomStep,resetCam,flyTo,groundPoint,ZLIM,ORBIT0,TOP0,QIBLA_YAW,get liveStatus(){return liveStatus;},loadStatus,applyLiveStatus,
   get prayer(){return prayer;}, status:prayerStatus, SPOTS, MIHRAB, total:TOTAL_AYAT, schedule:()=>scheduleFor(simMs).map(e=>e.name+' '+fmtMs(e.ms)),
   setT:(t)=>{if(prayer)prayer.t=t;}, fmt:fmtMs};
 })();
